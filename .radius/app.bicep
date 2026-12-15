@@ -70,6 +70,15 @@ resource mongoDb 'Radius.Data/mongoDatabases@2025-08-01-preview' = {
   ]
 }
 
+resource bedrockModel 'Radius.AI/models@2025-08-01-preview' = {
+  name: 'bedrock'
+  properties: {
+    environment: environment
+    application: librechatApp.id
+    codeReference: 'packages/api/src/endpoints/bedrock/initialize.ts#L106'
+  }
+}
+
 resource appSecrets 'Radius.Security/secrets@2025-08-01-preview' = {
   name: 'librechat-secrets'
   properties: {
@@ -121,7 +130,7 @@ resource apiImage 'Radius.Compute/containerImages@2025-08-01-preview' = {
     application: librechatApp.id
     codeReference: 'Dockerfile#L4'
     build: {
-      source: 'git::https://github.com/kachawla/LibreChat.git?ref=d13a891165f928d8d3c04f42dc7e72dcc2526fd0'
+      source: 'git::https://github.com/kachawla/LibreChat.git?ref=44766c7cd28cc4debb186145320bbb13b8da2948'
       platforms: [
         'linux/amd64'
       ]
@@ -181,6 +190,10 @@ resource apiContainer 'Radius.Compute/containers@2025-08-01-preview' = {
     connections: {
       mongo: {
         source: mongoDb.id
+      }
+      bedrock: {
+        source: bedrockModel.id
+        disableDefaultEnvVars: true
       }
     }
     volumes: {
@@ -292,6 +305,12 @@ resource apiContainer 'Radius.Compute/containers@2025-08-01-preview' = {
           }
           GOOGLE_KEY: {
             value: 'user_provided'
+          }
+          BEDROCK_AWS_DEFAULT_REGION: {
+            value: bedrockModel.properties.region
+          }
+          BEDROCK_AWS_MODELS: {
+            value: bedrockModel.properties.model
           }
           SEARCH: {
             value: 'false'
