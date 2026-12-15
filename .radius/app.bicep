@@ -121,7 +121,7 @@ resource apiImage 'Radius.Compute/containerImages@2025-08-01-preview' = {
     application: librechatApp.id
     codeReference: 'Dockerfile#L4'
     build: {
-      source: 'git::https://github.com/kachawla/LibreChat.git?ref=11d631a48fe690b9510014d82303792e1f54d51e'
+      source: 'git::https://github.com/kachawla/LibreChat.git?ref=d13a891165f928d8d3c04f42dc7e72dcc2526fd0'
       platforms: [
         'linux/amd64'
       ]

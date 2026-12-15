@@ -5,7 +5,7 @@
       "name": "admin-panel",
       "type": "Radius.Compute/containers",
       "provisioningState": "NotSpecified",
-      "diffHash": "sha256:339efa40b2c1bc5451686aee7c91f37173c4634d3f6213dccc9229bdb154f651",
+      "diffHash": "sha256:9cdf7c0a87b9fff8f045044eb3580ef3727e5e173f2b221864128f30ce99d415",
       "iconHash": "f9fdd256f01e6b5543051193fa66b41238b4a6b17dbce449c45a208c4b6c265e",
       "properties": {
         "codeReference": "client/nginx.conf#L61"
@@ -18,6 +18,11 @@
         },
         {
           "id": "/planes/radius/local/resourcegroups/default/providers/Radius.Compute/containers/api",
+          "direction": "Outbound",
+          "kind": "Dependency"
+        },
+        {
+          "id": "/planes/radius/local/resourcegroups/default/providers/Radius.Security/secrets/librechat-secrets",
           "direction": "Outbound",
           "kind": "Dependency"
         }
@@ -48,7 +53,7 @@
       "name": "api",
       "type": "Radius.Compute/containers",
       "provisioningState": "NotSpecified",
-      "diffHash": "sha256:1c11ebcefb97ec0cad145594dea160126b5ba92f2d34b32e411b4ad36dd18351",
+      "diffHash": "sha256:8e7502fb04b7b3a19ab49027d2e21c939d72989b9cb1c4e270e76899327b163b",
       "iconHash": "f9fdd256f01e6b5543051193fa66b41238b4a6b17dbce449c45a208c4b6c265e",
       "properties": {
         "codeReference": "api/server/index.js#L650"
@@ -63,6 +68,11 @@
           "id": "/planes/radius/local/resourcegroups/default/providers/Radius.Compute/routes/api-route",
           "direction": "Inbound",
           "kind": "Dependency"
+        },
+        {
+          "id": "/planes/radius/local/resourcegroups/default/providers/Radius.Data/mongoDatabases/mongodb",
+          "direction": "Outbound",
+          "kind": "Connection"
         },
         {
           "id": "/planes/radius/local/resourcegroups/default/providers/Radius.Compute/containerImages/api-image",
@@ -90,7 +100,7 @@
           "kind": "Dependency"
         },
         {
-          "id": "/planes/radius/local/resourcegroups/default/providers/Radius.Data/mongoDatabases/mongodb",
+          "id": "/planes/radius/local/resourcegroups/default/providers/Radius.Security/secrets/librechat-secrets",
           "direction": "Outbound",
           "kind": "Dependency"
         }
@@ -102,7 +112,7 @@
       "name": "api-image",
       "type": "Radius.Compute/containerImages",
       "provisioningState": "NotSpecified",
-      "diffHash": "sha256:485a4332a68ef79d1e2e866f5fe6acb925428cfcb6fcacc8009d20344ed0f97a",
+      "diffHash": "sha256:1d9b813e18b39d286d13798a5e44031943bb03ac380bed6e3b40d692435edaaa",
       "iconHash": "a4deaf98aaadef3d2d3bb934ea6ab928b2af0d2c460ba7b160c34cee520c8227",
       "properties": {
         "codeReference": "Dockerfile#L4"
@@ -111,6 +121,11 @@
         {
           "id": "/planes/radius/local/resourcegroups/default/providers/Radius.Compute/containers/api",
           "direction": "Inbound",
+          "kind": "Dependency"
+        },
+        {
+          "id": "/planes/radius/local/resourcegroups/default/providers/Radius.Security/secrets/radius-ghcr-registry-creds",
+          "direction": "Outbound",
           "kind": "Dependency"
         }
       ],
@@ -130,6 +145,30 @@
         {
           "id": "/planes/radius/local/resourcegroups/default/providers/Radius.Compute/containers/api",
           "direction": "Outbound",
+          "kind": "Dependency"
+        }
+      ],
+      "outputResources": []
+    },
+    {
+      "id": "/planes/radius/local/resourcegroups/default/providers/Radius.Security/secrets/librechat-secrets",
+      "name": "librechat-secrets",
+      "type": "Radius.Security/secrets",
+      "provisioningState": "NotSpecified",
+      "diffHash": "sha256:7d1e2c8325bf2d3ec664ff2855e6b75d71bf57f7a85c59d8b1f712ef23c5478c",
+      "iconHash": "9ceb9c386a034f47bf8473b60db049ea02d1d1245a0e00222640a3c28fad643f",
+      "properties": {
+        "codeReference": "packages/api/src/credentials.ts#L374"
+      },
+      "connections": [
+        {
+          "id": "/planes/radius/local/resourcegroups/default/providers/Radius.Compute/containers/admin-panel",
+          "direction": "Inbound",
+          "kind": "Dependency"
+        },
+        {
+          "id": "/planes/radius/local/resourcegroups/default/providers/Radius.Compute/containers/api",
+          "direction": "Inbound",
           "kind": "Dependency"
         }
       ],
@@ -206,11 +245,30 @@
         {
           "id": "/planes/radius/local/resourcegroups/default/providers/Radius.Compute/containers/api",
           "direction": "Inbound",
-          "kind": "Dependency"
+          "kind": "Connection"
         },
         {
           "id": "/planes/radius/local/resourcegroups/default/providers/Radius.Security/secrets/mongodb-mongodb-credentials",
           "direction": "Outbound",
+          "kind": "Dependency"
+        }
+      ],
+      "outputResources": []
+    },
+    {
+      "id": "/planes/radius/local/resourcegroups/default/providers/Radius.Security/secrets/radius-ghcr-registry-creds",
+      "name": "radius-ghcr-registry-creds",
+      "type": "Radius.Security/secrets",
+      "provisioningState": "NotSpecified",
+      "diffHash": "sha256:e55302ee800462a52eefcd828ac356f22d7bc86955a1ea5a058c12698673b452",
+      "iconHash": "9ceb9c386a034f47bf8473b60db049ea02d1d1245a0e00222640a3c28fad643f",
+      "properties": {
+        "codeReference": ".radius/app.bicep"
+      },
+      "connections": [
+        {
+          "id": "/planes/radius/local/resourcegroups/default/providers/Radius.Compute/containerImages/api-image",
+          "direction": "Inbound",
           "kind": "Dependency"
         }
       ],
