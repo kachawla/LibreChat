@@ -117,7 +117,7 @@
       "name": "api-image",
       "type": "Radius.Compute/containerImages",
       "provisioningState": "NotSpecified",
-      "diffHash": "sha256:ea0faa92ebfda24819985b033275f34384ef1d35c347d50be44bda4af838b172",
+      "diffHash": "sha256:2faa12f1008dcb84f10626bd21f37e40e6bb64642dfe557fc64884f7e7bca58d",
       "iconHash": "a4deaf98aaadef3d2d3bb934ea6ab928b2af0d2c460ba7b160c34cee520c8227",
       "properties": {
         "codeReference": "Dockerfile#L4"
